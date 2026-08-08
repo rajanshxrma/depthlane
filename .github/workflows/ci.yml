@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # CPU-only torch wheel (no CUDA), plus numpy/pillow/pytest. This is
+      # deliberately a lighter dependency set than requirements.txt: CI
+      # only runs the unit tests and the CPU-only synthetic-shaped smoke
+      # test (tests/test_ci_smoke.py), never the real model or real
+      # dataset -- see README's Development and Results sections for why
+      # (no MPS/GPU on GitHub runners, and we don't want CI depending on a
+      # third-party dataset mirror staying up).
+      - name: install dependencies
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy pillow pytest
+
+      - name: run CI-safe tests (unit + CPU smoke, no dataset/model download)
+        run: python -m pytest -v -m "not local"
