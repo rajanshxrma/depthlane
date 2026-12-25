@@ -35,4 +35,6 @@ python -m depthlane.evaluate
 
 The evaluator writes `results/report.json` and saves the three lowest- and three highest-AbsRel examples by default. `pytest -m "not local"` runs the metric and loader tests and the CPU resizing smoke test without the dataset or model weights. After downloading the dataset, `pytest` also covers pretrained inference and the end-to-end evaluator. [CI](.github/workflows/ci.yml)
 
+If you found this useful, consider starring the repo. It helps other people find it.
+
 [MIT license](LICENSE)
